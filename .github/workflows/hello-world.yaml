@@ -1,0 +1,24 @@
+name: Hello World
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hello-world:
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Print Hello World
+        run: echo "Hello World from GitHub Actions"
+
+      - name: Display hostname
+        run: hostname
+
+      - name: Display current user
+        run: whoami
+
+      - name: Display operating system
+        run: cat /etc/os-release
+
+      - name: Display working directory
+        run: pwd
