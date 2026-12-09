@@ -1,0 +1,50 @@
+name: Python CI/CD Pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  ci:
+    name: Python Continuous Integration
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Check Python version
+        run: python3 --version
+
+      - name: Execute Python application
+        run: python3 app.py
+
+      - name: Run unit tests
+        run: python3 -m unittest -v test_app.py
+
+  cd:
+    name: Build Docker Image
+    runs-on: [self-hosted, Linux, X64]
+
+    needs: ci
+
+    steps:
+
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Check Docker version
+        run: docker --version
+
+      - name: Build Docker image
+        run: docker build -t python-hello-world:${{ github.sha }} .
+
+      - name: List Docker images
+        run: docker images
+
+      - name: Run Docker container
+        run: docker run --rm python-hello-world:${{ github.sha }}
